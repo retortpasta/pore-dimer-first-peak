@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite the research note and its accompanying exact verifier."
+title: "Paired pores exceed the FCC first-peak bound"
+authors:
+  - given-names: Yusuke
+    family-names: Saito
+date-released: 2026-12-03
+repository-code: "https://github.com/retortpasta/pore-dimer-first-peak"
+license:
+  - MIT
+  - CC-BY-4.0

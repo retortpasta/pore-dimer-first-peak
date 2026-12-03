@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,left=24mm,right=24mm,top=22mm,bottom=23mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor,hyperref}
+\definecolor{inkblue}{HTML}{17405B}
+\hypersetup{pdftitle={Paired spherical pores exceed the FCC first peak},
+ pdfauthor={Yusuke Saito},colorlinks=true,urlcolor=inkblue,linkcolor=inkblue,citecolor=inkblue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\FCC}{\mathrm{FCC}}
+\newcommand{\dimr}{\mathrm{pair}}
+\begin{document}
+{\LARGE\bfseries Paired spherical pores exceed the FCC first peak\par}
+\vspace{5pt}
+{\large Yusuke Saito}\hfill 3 December 2026
+
+\textbf{Abstract.} A three-dimensional geometry with two unit spherical pores per
+period cell has a larger first positive-distance peak in its radial two-point
+phase probability than the face-centered cubic (FCC) arrangement at the same
+pore fraction. At one explicit fraction, the ratio of the peak heights is
+strictly greater than eight. Along a dilute family the ratio is unbounded.
+Both ensembles are statistically homogeneous and isotropic. This provides a
+counterexample to the proposed FCC bound in Eq.~(23) of Jiao, Stillinger and
+Torquato's 2007 journal article~\cite{JST}. With pores of different sizes and
+shapes, the sharp first-peak supremum at each fixed pore fraction is the
+fraction itself, even when every pore component is bounded.
+
+\section{The conjecture and the two pore arrangements}
+For the pore indicator $I(x)$, define $\phi=\mathbb E[I(0)]$ and
+$S_2(r)=\mathbb E[I(0)I(re)]$, where $e$ is any unit vector.
+Homogeneity and isotropy make this a function only of the distance $r$.
+A peak here means a strict local maximum. Constant zero intervals separating
+two peaks are gaps. Section III of~\cite{JST} proposes that, for a
+nonmonotone $S_2$, its first peak beyond the origin is bounded by the
+corresponding first peak in a sphere arrangement at the same phase fraction.
+Their three-dimensional comparison uses FCC. Each structure below is evaluated
+at its own first peak.
+
+Fix $D=50$ and let $L=2^{1/6}D$. Take a unit ball around every center in
+one of the following sets:
+\[
+ \mathcal D=L\Z^3+\{-\tfrac52 e_1,\tfrac52 e_1\},
+ \qquad
+ \mathcal F=\frac{D}{\sqrt2}\{k\in\Z^3:k_1+k_2+k_3\text{ is even}\}.
+\]
+The first arrangement has two centers per cube of volume $L^3$.
+The FCC lattice has covolume $2(D/\sqrt2)^3=D^3/\sqrt2$.
+Both have center density $\rho=\sqrt2/D^3$ and pore fraction
+$\phi=(4\pi/3)\rho$. All spheres are disjoint. The solid surrounding the
+spheres is connected and each pore is bounded. This is a geometric model
+of isolated spherical pores in a porous solid.
+
+For either structure, translate uniformly modulo its period lattice and then
+rotate about the origin by an independent uniform rotation in $SO(3)$.
+Conditional on the rotation, translating the sample preserves uniform phase;
+rotation invariance follows from the uniform rotation. Thus the resulting
+ensemble satisfies the two statistical symmetries in the conjecture.
+In the dimer array each pore has one partner at distance $5$. Every other
+center lies at distance at least $L-5$. Each FCC center has twelve nearest
+neighbors at distance $D$, from the permutations and signs of $(1,1,0)$;
+the next distance is $\sqrt2D$.
+
+\newpage
+\section{The radial contribution of one neighbor shell}
+Write $v=4\pi/3$. Two unit balls with centers $t$ apart have intersection
+volume $v f(t)$, where
+\[
+ f(t)=1-\tfrac34t+\tfrac1{16}t^3 \quad(0\le t\le2),\qquad f(t)=0\quad(t>2).
+\]
+Indeed their intersection consists of two spherical caps of height $1-t/2$.
+If a center has a neighbor at distance $d>4$, the direction cosine relative
+to the displacement has the uniform law on $[-1,1]$. With
+$t^2=r^2+d^2-2rd u$, its contribution to $S_2(r)/\phi$ is
+\[
+ A_d(r)=\frac12\int_{-1}^{1} f\bigl(\sqrt{r^2+d^2-2rd u}\bigr)\,du
+ =
+ \begin{cases}
+ K(|r-d|)/(2rd),& |r-d|<2,\\
+ 0,& |r-d|\ge2,
+ \end{cases}
+ \qquad r>0,
+\]
+where
+\[
+ K(q)=\int_q^2 t f(t)\,dt
+ =\frac25-\frac{q^2}{2}+\frac{q^3}{4}-\frac{q^5}{80}
+ \quad (0\le q\le2).
+\]
+To see the normalization, average the product of the two indicator sums
+over a period cell. For each center in the first factor, all centers in the
+second contribute their translated overlap volumes. The number of starting
+centers per unit volume is $\rho$ and $\rho v=\phi$. The self contribution
+is $f(r)$. A shell of $z$ neighbors per center contributes $zA_d(r)$.
+The sum is over ordered pairs. In particular $z=1$ for the partners of a
+dimer, even though there are two directed partner pairs per period cell.
+
+\textbf{Lemma.} $A_d$ has exactly one strict maximum on its positive support.
+It lies in $(d-2,d)$. For all $d>4$,
+\[
+ \frac{1}{5d^2}< \max_r A_d(r)<\frac{1}{5d(d-2)}.
+\]
+\textit{Proof.} On $(d,d+2)$, $K(r-d)$ strictly decreases and the denominator
+increases. On $(d-2,d)$ put $q=d-r$. The sign of $A'_d(r)$ is the sign of
+$G(q)=(d-q)q f(q)-K(q)$. Here $G(0)=-2/5$, $G(2)=0$, and
+\[
+ G'(q)=(d-q)(q f(q))'
+       =(d-q)(q-2)(q^2+2q-2)/4 .
+\]
+Hence $G$ increases on $(0,\sqrt3-1)$ and decreases on $(\sqrt3-1,2)$.
+It is positive immediately before $2$ and crosses zero just once inside
+$(0,2)$. Since $q$ decreases when $r$ increases, $A_d$ rises and then falls.
+Its value at $r=d$ is $1/(5d^2)$, strictly smaller than its maximum.
+For the upper bound use $K(q)\le K(0)=2/5$ and $r>d-2$ everywhere on the
+positive support.\hfill$\square$
+
+\newpage
+\section{Peak comparison at equal volume fraction}
+In both media, the probability normalized by $\phi$ decreases as $f(r)$
+on $(0,2)$ and vanishes until the first neighbor shell begins.
+For the dimers, $L-5-2>7$ makes the support $(3,7)$ of the partner
+contribution disjoint from every later contribution. In FCC,
+$\sqrt2D-2>D+2$ separates the first and second shells. The lemma therefore
+locates the \emph{first} strict local maximum for each medium.
+
+Let $P_{\dimr}$ and $P_{\FCC}$ denote the values of $S_2$ at those maxima.
+The following bounds are exact rational comparisons for the normalized
+heights:
+\[
+ \frac{P_{\dimr}}{\phi}=\max_r A_5(r)>\frac{1}{5\cdot5^2}
+   =\frac{1}{125},\qquad
+ \frac{P_{\FCC}}{\phi}=12\max_r A_{50}(r)
+   <\frac{12}{5\cdot50\cdot48}=\frac1{1000}.
+\]
+Because both have the same positive $\phi$, it follows that
+$P_{\dimr}/P_{\FCC}>8$ for the two-point phase probabilities themselves.
+
+\textbf{Dilute limit.} Keep the dimer separation equal to $5$ and let
+$D\ge50$ vary with $L=2^{1/6}D$. The separation of the first shell
+from every later shell persists. At each matched pore fraction the same
+argument gives
+\[
+ \frac{P_{\dimr}}{P_{\FCC}}>\frac{D(D-2)}{300}.
+\]
+This ratio tends to infinity. As the density decreases, the FCC first
+neighbors move farther away while each dimer retains its partner. Spherical
+averaging assigns that partner an angular contribution independent of $D$.
+
+\textbf{Interpretation.} Random rotation makes the ensemble isotropic.
+A realization retains its crystal orientation and periodicity. The radial
+probability also has the usual large-distance limit: for a bounded periodic
+indicator, its Fourier coefficients $c_k$ satisfy $\sum_k |c_k|^2<\infty$
+by Parseval's identity. Averaging the translated autocorrelation over
+directions multiplies the term indexed by reciprocal vector $k$ by
+$\sinc(2\pi |k|r)$, with $\sinc t=\sin(t)/t$ and $\sinc 0=1$.
+Dominated convergence gives $S_2(r)\to |c_0|^2=\phi^2$.
+The probabilities here concern pore geometry. Mechanical stiffness and
+collapse strength require additional material and loading data.
+
+\newpage
+\appendix
+\section{The sharp supremum at a fixed pore fraction}
+The close pairs in the preceding example supply a short-range peak even at very
+low pore fraction. Adding such pairs independently to widely separated large
+pores gives a sharp upper bound throughout the range $0<\phi<1$.
+
+\textbf{Theorem.} For each $0<\phi<1$, consider all statistically homogeneous,
+isotropic two-phase media in three dimensions with bounded pore components,
+pore fraction $\phi$, and a first strict local maximum of $S_2(r)$ at some
+$r>0$. The supremum of the values of these first peaks is exactly $\phi$.
+Every individual first peak is strictly below $\phi$.
+
+\textit{Upper bound.} The event that both points are pores is contained in
+the event that the first is a pore, so $S_2(r)\le\phi$. If equality holds at
+some $r>0$, then $\mathbb P[I(x)\ne I(x+u)]=2(\phi-S_2(r))=0$ for each
+fixed vector $u$ of length $r$ and each $x$. Every vector of length at most
+$2r$ is a sum of two vectors of length $r$ in three dimensions. Every longer
+vector is a finite sum of vectors of length at most $2r$. Applying the
+triangle inequality for mismatch probabilities along such a chain forces
+$S_2(s)=\phi$ for every $s$. Such a function has no strict peak. This
+also shows why any nonconstant isotropic FCC comparison has a peak strictly
+below $\phi$ whenever a same-fraction FCC sphere packing is feasible.
+
+\textit{Two independent length scales.} Choose a small $\epsilon\in(0,\phi)$
+and set $p=(\phi-\epsilon)/(1-\epsilon)$. Let $A$ consist of one axis-aligned
+cube of side $\ell=Mp^{1/3}$ in each cubic period cell of side $M$. Let $B$
+be the dimer array of unit balls at separation $5$ with cubic period
+$(2v/\epsilon)^{1/3}$, where $v=4\pi/3$. Take $\epsilon$ sufficiently small
+that this period exceeds $14$ and $\epsilon<1/4$. Randomize the translations
+and rotations of the two arrays independently, as in Section 1. The union
+$X=A\cup B$ has pore fraction $1-(1-p)(1-\epsilon)=\phi$.
+
+Choose $M$ so large that both $\ell$ and the gap $M-\ell$ exceed $7$.
+Distinct cubes are separated by more than the diameter of a ball. The balls
+are pairwise disjoint with uniformly positive gaps, and each ball can touch
+at most one cube. A component of $X$ is therefore contained in one ball or
+in the distance-$2$ neighborhood of one cube. All pores are bounded.
+
+Write $S_C(r)$ for the two-point probability of phase $C$. Independence
+and the complement identity give
+\[
+ S_X(r)=2\phi-1+S_{A^c}(r)S_{B^c}(r),\quad
+ S_{A^c}=1-2p+S_A,\qquad S_{B^c}=1-2\epsilon+S_B.
+\]
+For $0\le r\le7$ a cube cannot overlap a translated distinct cube at that
+separation. If $U$ is uniform on the unit sphere,
+\[
+ S_A(r)=M^{-3}\mathbb E\!\prod_{i=1}^3(\ell-r|U_i|),\qquad
+ 0\le p-S_A(r)\le \frac{3r\ell^2}{M^3}\le\frac{21}{M}.
+\]
+The estimate follows by replacing the three factors by $\ell$ one at a time.
+
+\newpage
+Substituting $1-p$ for $S_{A^c}$ gives $p+(1-p)S_B$ in the complement
+identity. Since $0\le S_{B^c}\le1$, we have the uniform comparison
+\[
+ p+(1-p)S_B(r)-\frac{21}{M}\ \le\ S_X(r)\
+ \le\ p+(1-p)S_B(r),\qquad 0\le r\le7.
+\]
+In the fine array, the self contribution vanishes beyond radius $2$.
+The first shell gives $S_B(3)=S_B(7)=0$ and $S_B(5)=\epsilon/125$.
+Taking $M>2625/[(1-p)\epsilon]$ thus gives
+\[
+ S_X(5)>p\ge\max\{S_X(3),S_X(7)\}.
+\]
+Continuity implies that $S_X$ attains a maximum in $(3,7)$. To see that
+there is a \emph{strict} maximum and that a first one exists, use the
+explicit pieces. The coarse complement probability is a cubic polynomial
+on $[0,7]$ with nonzero cubic coefficient
+$-M^{-3}\mathbb E|U_1U_2U_3|$. On $(0,2)$ the fine probability is
+$S_B=\epsilon f(r)$, on $(2,3)$ it is zero, and on $(3,5)$ and $(5,7)$ it
+is $\epsilon K(|5-r|)/(10r)$. On both shell intervals the rational
+function $S_{B^c}$ has a nonzero fourth-degree leading power. The product
+$S_{A^c}S_{B^c}$ is nonconstant there, and is also nonconstant on the first
+two intervals. Thus there are finitely many critical points and breakpoints
+on these intervals, and no interval of constancy. An interior maximizer on
+$[3,7]$ yields a strict local maximum. Near $r=0$ both positive complement
+probabilities decrease strictly. Consequently the first strict maximum beyond
+the origin occurs at a radius in $(0,7)$.
+
+Its height is at least $p-21/M$ by the uniform comparison. Letting
+$\epsilon\downarrow0$ and choosing $M\to\infty$ subject to the stated
+inequalities gives $p\to\phi$ and first-peak heights arbitrarily close
+to $\phi$. Combined with the strict upper bound this proves the
+theorem.\hfill$\square$
+
+The construction for this supremum permits pores of different sizes and
+shapes. The counterexample in Sections 1--3 uses congruent, disjoint
+spherical pores. It establishes an unbounded ratio to the FCC peak as
+the fraction tends to zero. The fixed-fraction argument above covers
+general bounded pores, including at fractions too high for disjoint spheres
+on an FCC lattice.
+
+\begin{thebibliography}{1}
+\bibitem{JST}
+Y.~Jiao, F.~H.~Stillinger and S.~Torquato,
+Modeling heterogeneous materials via two-point correlation functions:
+Basic principles. \emph{Physical Review E} \textbf{76}, 031110 (2007).
+\href{https://doi.org/10.1103/PhysRevE.76.031110}{doi:10.1103/PhysRevE.76.031110}.
+The conjecture is Eq.~(23) in the journal publication.
+\end{thebibliography}
+{\small This is an unrefereed research note. It does not establish priority
+for the counterexample.}
+\end{document}
